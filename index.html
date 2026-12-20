@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelReplay — 16×16 Pixel Art Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="title-bar">
+      <div class="title-left">
+        <span class="badge">TASK_02</span>
+        <h1>PIXEL_REPLAY.JS</h1>
+      </div>
+      <span class="status-pill" id="status-pill">READY</span>
+    </header>
+
+    <div class="studio-layout">
+      <!-- Left Toolbar -->
+      <aside class="panel toolbar-panel" aria-label="Drawing and History Controls">
+        <section class="control-group">
+          <h2>TOOLS</h2>
+          <div class="tool-grid">
+            <button type="button" class="btn tool-btn active" id="tool-brush" data-tool="brush" aria-pressed="true">
+              BRUSH
+            </button>
+            <button type="button" class="btn tool-btn" id="tool-eraser" data-tool="eraser" aria-pressed="false">
+              ERASER
+            </button>
+            <button type="button" class="btn tool-btn" id="tool-fill" data-tool="fill" aria-pressed="false">
+              BUCKET
+            </button>
+          </div>
+        </section>
+
+        <section class="control-group">
+          <h2>PALETTE</h2>
+          <div class="palette-grid" id="palette-grid" role="group" aria-label="Color palette"></div>
+          <label class="color-picker-row" for="color-picker">
+            <span>CUSTOM COLOR</span>
+            <input type="color" id="color-picker" value="#0f0f0f" />
+          </label>
+        </section>
+
+        <section class="control-group">
+          <h2>HISTORY</h2>
+          <div class="btn-row">
+            <button type="button" class="btn" id="undo-btn" title="Ctrl+Z">UNDO (0)</button>
+            <button type="button" class="btn" id="redo-btn" title="Ctrl+Y">REDO (0)</button>
+          </div>
+          <button type="button" class="btn btn-danger" id="clear-btn">CLEAR BOARD</button>
+        </section>
+
+        <section class="control-group">
+          <h2>TIME-LAPSE REPLAY</h2>
+          <div class="speed-row" role="group" aria-label="Replay speed">
+            <button type="button" class="btn speed-btn active" data-speed="1">1×</button>
+            <button type="button" class="btn speed-btn" data-speed="2">2×</button>
+            <button type="button" class="btn speed-btn" data-speed="4">4×</button>
+          </div>
+          <button type="button" class="btn btn-primary" id="replay-btn">▶ PLAY REPLAY</button>
+        </section>
+
+        <section class="control-group">
+          <h2>EXPORT</h2>
+          <button type="button" class="btn btn-yellow" id="export-btn">DOWNLOAD PNG</button>
+        </section>
+      </aside>
+
+      <!-- Right 16x16 Grid -->
+      <section class="panel canvas-panel" aria-label="16 by 16 Pixel Grid">
+        <div class="canvas-header">
+          <span>CANVAS: 16×16 DOM GRID</span>
+          <span id="stroke-count">STROKES: 0</span>
+        </div>
+
+        <div class="grid-wrapper">
+          <div id="pixel-grid" class="pixel-grid" role="grid" aria-label="16 by 16 pixel art grid"></div>
+        </div>
+
+        <output id="status-output" class="status-output" aria-live="polite">
+          Click or drag to paint. Shortcuts: Ctrl+Z (Undo), Ctrl+Y (Redo).
+        </output>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
